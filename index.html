@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aditya Attendance Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="auslogo.png" alt="AUS Logo" class="logo-image">
+                    <h1>Aditya University</h1>
+                </div>
+                <nav class="nav-menu">
+                    <a href="#home" class="nav-link active" data-page="home">HOME</a>
+                    <a href="#attendance" class="nav-link" data-page="attendance">ATTENDANCE</a>
+                    <a href="#report" class="nav-link" data-page="report">ATTENDANCE REPORT</a>
+                    <a href="#erp" class="nav-link" data-page="erp">ERP ACCESS</a>
+                </nav>
+                <div class="header-controls">
+                    <button id="theme-toggle" class="control-btn" title="Toggle dark/light mode">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="control-btn" id="notification-btn" title="Notifications">
+                        <i class="fas fa-bell"></i>
+                    </button>
+                   
+                    <button class="control-btn" id="user-btn" title="User Profile">
+                        <i class="fas fa-user"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- HOME PAGE -->
+            <div id="home-page" class="page active">
+                <!-- Hero Section -->
+                <section class="hero-section">
+                    <div class="hero-content">
+                        <h1 class="hero-title">Aditya Attendance Calculator</h1>
+                        <p class="hero-description">Transform your academic journey with our intelligent attendance tracking system. Stay on top of your attendance requirements with real-time insights and smart predictions.</p>
+                        <div class="hero-buttons">
+                            <button class="btn-primary" id="calculate-now-btn">
+                                <i class="fas fa-calculator"></i>
+                                Calculate Now
+                            </button>
+                            <button class="btn-secondary" id="view-statistics-btn">
+                                <i class="fas fa-chart-bar"></i>
+                                View Statistics
+                            </button>
+                        </div>
+                        <p class="copyright">© 2025 Aditya Attendance Calculator | Crafted with ❤️ for Aditya University students.</p>
+                    </div>
+                </section>
+
+                <!-- Attendance Overview -->
+                <section class="overview-section">
+                    <div class="section-header">
+                        <h2>Attendance Overview</h2>
+                        <div class="view-controls">
+                            <button class="view-btn active" data-view="daily">Daily</button>
+                            <button class="view-btn" data-view="weekly">Weekly</button>
+                            <button class="view-btn" data-view="monthly">Monthly</button>
+                        </div>
+                    </div>
+                    <div class="overview-cards">
+                        <div class="overview-card">
+                            <div class="card-value" id="average-attendance">0%</div>
+                            <div class="card-label">Average Attendance</div>
+                        </div>
+                        <div class="overview-card">
+                            <div class="card-value" id="classes-today">0</div>
+                            <div class="card-label">Classes Today</div>
+                        </div>
+                        <div class="overview-card">
+                            <div class="card-value" id="present-today">0</div>
+                            <div class="card-label">Present Today</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Alert Section -->
+                <section class="alert-section">
+                    <div class="alert-card">
+                        <div class="alert-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="alert-content">
+                            <h3>Stay on Track!</h3>
+                            <p>Maintain a minimum of 75% attendance to ensure eligibility for examinations and not to get detained. Use our calculator to stay ahead of your requirements.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Feature Cards -->
+                <section class="features-section">
+                    <div class="feature-cards">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-calculator"></i>
+                            </div>
+                            <h3>Smart Attendance Calculator</h3>
+                            <p>Calculate attendance across Lectures, Tutorials, Practicals, and Seminars with precision.</p>
+                            <button class="feature-btn" id="smart-calculator-btn">Calculate Now</button>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-crystal-ball"></i>
+                            </div>
+                            <h3>Attendance Predictor</h3>
+                            <p>Get instant predictions on required classes to meet your target percentage.</p>
+                            <button class="feature-btn" id="predictor-btn">Plan Ahead</button>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h3>Real-time Analytics</h3>
+                            <p>Track your progress with detailed analytics and visual insights.</p>
+                            <button class="feature-btn" id="analytics-btn">View Analytics</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Student Tools & Resources -->
+                <section class="tools-section">
+                    <h2 class="section-title">Student Tools & Resources</h2>
+                    <div class="tools-grid">
+                        <div class="tool-card">
+                            <div class="tool-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <h3>Study Timer</h3>
+                            <p>Pomodoro technique timer for focused study sessions. 25min work, 5min break.</p>
+                            <button class="tool-btn" id="study-timer-btn">Start Timer</button>
+                        </div>
+                        <div class="tool-card">
+                            <div class="tool-icon">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                            <h3>Exam Tracker</h3>
+                            <p>Track upcoming exams and set study reminders for better preparation.</p>
+                            <button class="tool-btn" id="exam-tracker-btn">Add Exam</button>
+                        </div>
+                        <div class="tool-card">
+                            <div class="tool-icon">
+                                <i class="fas fa-books"></i>
+                            </div>
+                            <h3>Study Resources</h3>
+                            <p>Quick access to academic resources, online libraries, and study materials.</p>
+                            <div class="resource-buttons">
+                                <button class="resource-btn">Khan Academy</button>
+                                <button class="resource-btn">Coursera</button>
+                                <button class="resource-btn">YouTube Edu</button>
+                            </div>
+                        </div>
+                        <div class="tool-card weather-card">
+                            <div class="tool-icon">
+                                <i class="fas fa-cloud-sun"></i>
+                            </div>
+                            <h3>Aditya Campus Weather</h3>
+                            <p>Current weather conditions at Aditya University, Surampalem.</p>
+                            <div class="weather-info">
+                                
+                                <div class="weather-main">Sunny 28°C</div>
+                                <div class="weather-desc">Clear skies expected</div>
+                                <div class="weather-chance">Sunny chance 90%</div>
+                            </div>
+                            <button class="tool-btn" id="weather-btn">Refresh Weather</button>
+                        </div>
+                        <div class="tool-card">
+                            <div class="tool-icon">
+                                <i class="fas fa-sticky-note"></i>
+                            </div>
+                            <h3>Quick Notes</h3>
+                            <p>Jot down important reminders, to-dos, or study notes quickly.</p>
+                            <button class="tool-btn" id="notes-btn">Add Note</button>
+                        </div>
+                        <div class="tool-card">
+                            <div class="tool-icon">
+                                <i class="fas fa-calendar-alt"></i>
+                            </div>
+                            <h3>Academic Calendar</h3>
+                            <p>Access Aditya University's official academic calendar for 2025-26. View important dates, holidays, and exam schedules.</p>
+                            <div class="calendar-buttons">
+                                <button class="calendar-btn">View Calendar</button>
+                                <button class="calendar-btn">Current Period</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- ATTENDANCE PAGE -->
+            <div id="attendance-page" class="page">
+                <div class="page-header">
+                    <h1><i class="fas fa-calculator"></i> Attendance Calculator</h1>
+                    <p>Calculate your attendance percentage and track your progress</p>
+                </div>
+
+                <div class="attendance-content">
+                    <div class="calculator-section">
+                        <div class="calculator-card">
+                            <h3><i class="fas fa-calculator"></i> Attendance Calculator</h3>
+                            <form id="attendance-form" class="attendance-form">
+                                <div class="form-group">
+                                    <label for="total-days">Total Working Days in Semester</label>
+                                    <input type="number" id="total-days" min="1" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="attended-days">Days Already Attended</label>
+                                    <input type="number" id="attended-days" min="0" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="required-percentage">Required Minimum Attendance (%)</label>
+                                    <input type="number" id="required-percentage" min="1" max="100" value="75" required>
+                                </div>
+                                <button type="submit" class="calculate-btn">
+                                    <i class="fas fa-calculator"></i> Calculate
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- Results Display -->
+                        <div id="results-section" class="results-section hidden">
+                            <div class="results-card">
+                                <h3><i class="fas fa-chart-line"></i> Your Attendance Status</h3>
+                                <div class="stats-grid">
+                                    <div class="stat-item">
+                                        <div class="stat-value" id="current-percentage">0%</div>
+                                        <div class="stat-label">Current Attendance</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-value" id="days-needed">0</div>
+                                        <div class="stat-label">Days Needed</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-value" id="days-remaining">0</div>
+                                        <div class="stat-label">Days Remaining</div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Progress Circle -->
+                                <div class="progress-circle-container">
+                                    <div class="progress-circle">
+                                        <svg class="progress-ring" width="200" height="200">
+                                            <circle class="progress-ring-circle" cx="100" cy="100" r="90"></circle>
+                                            <circle class="progress-ring-fill" cx="100" cy="100" r="90"></circle>
+                                        </svg>
+                                        <div class="progress-text">
+                                            <span id="progress-percentage">0%</span>
+                                            <span class="progress-label">Complete</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Status Message -->
+                                <div id="status-message" class="status-message"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Calendar Section -->
+                    <div class="calendar-section">
+                        <div class="calendar-card">
+                            <h3><i class="fas fa-calendar-alt"></i> Attendance Calendar</h3>
+                            <div class="calendar-controls">
+                                <button id="prev-month" class="calendar-btn">
+                                    <i class="fas fa-chevron-left"></i>
+                                </button>
+                                <h4 id="current-month">January 2024</h4>
+                                <button id="next-month" class="calendar-btn">
+                                    <i class="fas fa-chevron-right"></i>
+                                </button>
+                            </div>
+                            <div id="calendar-grid" class="calendar-grid"></div>
+                            <div class="calendar-legend">
+                                <div class="legend-item">
+                                    <span class="legend-color present"></span>
+                                    <span>Present</span>
+                                </div>
+                                <div class="legend-item">
+                                    <span class="legend-color absent"></span>
+                                    <span>Absent</span>
+                                </div>
+                                <div class="legend-item">
+                                    <span class="legend-color holiday"></span>
+                                    <span>Holiday</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Prediction Section -->
+                    <div class="prediction-section">
+                        <div class="prediction-card">
+                            <h3><i class="fas fa-crystal-ball"></i> Attendance Prediction</h3>
+                            <div class="prediction-form">
+                                <label for="miss-days">If you miss X more days:</label>
+                                <input type="number" id="miss-days" min="0" value="0">
+                                <button id="predict-btn" class="predict-btn">
+                                    <i class="fas fa-magic"></i> Predict
+                                </button>
+                            </div>
+                            <div id="prediction-result" class="prediction-result hidden"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- REPORT PAGE -->
+            <div id="report-page" class="page">
+                <div class="page-header">
+                    <h1><i class="fas fa-chart-bar"></i> Attendance Reports</h1>
+                    <p>View detailed analytics and generate attendance reports</p>
+                </div>
+
+                <div class="report-content">
+                    <div class="report-actions">
+                        <button class="report-btn" id="export-pdf-btn">
+                            <i class="fas fa-file-pdf"></i>
+                            Export PDF Report
+                        </button>
+                        <button class="report-btn" id="export-excel-btn">
+                            <i class="fas fa-file-excel"></i>
+                            Export Excel Report
+                        </button>
+                        <button class="report-btn" id="print-report-btn">
+                            <i class="fas fa-print"></i>
+                            Print Report
+                        </button>
+                    </div>
+
+                    <div class="charts-section">
+                        <div class="charts-card">
+                            <h3><i class="fas fa-chart-line"></i> Attendance Trends</h3>
+                            <canvas id="attendance-chart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="analytics-grid">
+                        <div class="analytics-card">
+                            <h3><i class="fas fa-percentage"></i> Attendance Statistics</h3>
+                            <div class="stat-item">
+                                <span class="stat-label">Current Attendance</span>
+                                <span class="stat-value" id="report-current-attendance">0%</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Required Attendance</span>
+                                <span class="stat-value" id="report-required-attendance">75%</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Days Attended</span>
+                                <span class="stat-value" id="report-days-attended">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Total Days</span>
+                                <span class="stat-value" id="report-total-days">0</span>
+                            </div>
+                        </div>
+
+                        <div class="analytics-card">
+                            <h3><i class="fas fa-trophy"></i> Achievements</h3>
+                            <div id="achievements" class="achievements-grid"></div>
+                        </div>
+
+                        <div class="analytics-card">
+                            <h3><i class="fas fa-quote-left"></i> Motivational Quote</h3>
+                            <div id="motivational-quote" class="motivational-quote">
+                                <i class="fas fa-quote-left"></i>
+                                <p>Keep going! Every day counts towards your success.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ERP PAGE -->
+            <div id="erp-page" class="page">
+                <div class="page-header">
+                    <h1><i class="fas fa-university"></i> Aditya University ERP</h1>
+                    <p>Access your official university records and attendance data</p>
+                </div>
+
+                <div class="erp-content">
+                    <div class="erp-card">
+                        <div class="erp-header">
+                            <div class="erp-icon">
+                                <i class="fas fa-university"></i>
+                            </div>
+                            <h3>Aditya University ERP - Quick Access</h3>
+                        </div>
+                        <p class="erp-description">Access your attendance data from the official Aditya University ERP system</p>
+                        <div class="erp-instructions">
+                            <h4><i class="fas fa-graduation-cap"></i> How to use:</h4>
+                            <ol>
+                                <li>Click "Open Aditya ERP" below</li>
+                                <li>Login to your student account</li>
+                                <li>Navigate to Attendance section</li>
+                                <li>Copy your attendance percentages</li>
+                                <li>Return here and enter the data</li>
+                            </ol>
+                        </div>
+                        <div class="erp-actions">
+                            <button class="erp-main-btn" id="erp-redirect-btn">
+                                <i class="fas fa-external-link-alt"></i>
+                                Open Aditya ERP
+                            </button>
+                            <div class="erp-secondary-buttons">
+                                <button class="erp-secondary-btn" id="erp-new-window-btn">
+                                    <i class="fas fa-external-link-alt"></i>
+                                    Open in New Window
+                                </button>
+                                <button class="erp-secondary-btn" id="erp-copy-url-btn">
+                                    <i class="fas fa-copy"></i>
+                                    Copy URL
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="erp-features">
+                        <div class="erp-feature-card">
+                            <div class="erp-feature-icon">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <h3>Student Portal</h3>
+                            <p>Access your academic records, grades, and attendance history</p>
+                        </div>
+                        <div class="erp-feature-card">
+                            <div class="erp-feature-icon">
+                                <i class="fas fa-calendar-alt"></i>
+                            </div>
+                            <h3>Academic Calendar</h3>
+                            <p>View important dates, holidays, and exam schedules</p>
+                        </div>
+                        <div class="erp-feature-card">
+                            <div class="erp-feature-icon">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                            <h3>Course Materials</h3>
+                            <p>Download assignments, notes, and study materials</p>
+                        </div>
+                        <div class="erp-feature-card">
+                            <div class="erp-feature-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <h3>Faculty Directory</h3>
+                            <p>Contact information for professors and staff</p>
+                        </div>
+                    </div>
+
+                    <div class="erp-info">
+                        <h3><i class="fas fa-info-circle"></i> Important Information</h3>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <strong>ERP URL:</strong>
+                                <span>https://erp.adityauniversity.in/studentCoursesFiles.htm</span>
+                            </div>
+                            <div class="info-item">
+                                <strong>Login Required:</strong>
+                                <span>Use your student credentials</span>
+                            </div>
+                            <div class="info-item">
+                                <strong>Support:</strong>
+                                <span>Contact IT department for login issues</span>
+                            </div>
+                            <div class="info-item">
+                                <strong>Mobile Access:</strong>
+                                <span>Available on mobile devices</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- Floating Action Button -->
+    <button id="floating-action-btn" class="floating-action-btn" title="Quick Actions">
+        <i class="fas fa-plus"></i>
+    </button>
+
+    <!-- Quick Action Menu -->
+    <div id="quick-action-menu" class="quick-action-menu hidden">
+        <button id="open-quick-calculator" class="quick-action-menu-item">
+            <i class="fas fa-bolt"></i>
+            <span>Quick Calculator</span>
+        </button>
+        <button id="open-today-schedule" class="quick-action-menu-item">
+            <i class="fas fa-calendar"></i>
+            <span>Today's Schedule</span>
+        </button>
+        <button id="open-subject-overview" class="quick-action-menu-item">
+            <i class="fas fa-file-alt"></i>
+            <span>Subject Overview</span>
+        </button>
+        <button id="open-quick-access" class="quick-action-menu-item">
+            <i class="fas fa-lock"></i>
+            <span>Quick Access</span>
+        </button>
+        <button id="open-settings" class="quick-action-menu-item">
+            <i class="fas fa-cog"></i>
+            <span>Settings</span>
+        </button>
+    </div>
+
+    <!-- Modal for ERP Access -->
+    <div id="erp-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-university"></i> Access AUS ERP</h3>
+                <button id="close-modal" class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>You are about to be redirected to the official AUS University ERP system.</p>
+                <p><strong>Note:</strong> You will need your student credentials to access the system.</p>
+                <div class="modal-actions">
+                    <button id="confirm-redirect" class="confirm-btn">
+                        <i class="fas fa-external-link-alt"></i>
+                        Go to ERP
+                    </button>
+                    <button id="cancel-redirect" class="cancel-btn">
+                        <i class="fas fa-times"></i>
+                        Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Calculator -->
+    <div id="calculator-modal" class="modal hidden">
+        <div class="modal-content calculator-modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-calculator"></i> Attendance Calculator</h3>
+                <button id="close-calculator-modal" class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="attendance-form" class="attendance-form">
+                    <div class="form-group">
+                        <label for="total-days">Total Working Days in Semester</label>
+                        <input type="number" id="total-days" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="attended-days">Days Already Attended</label>
+                        <input type="number" id="attended-days" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="required-percentage">Required Minimum Attendance (%)</label>
+                        <input type="number" id="required-percentage" min="1" max="100" value="75" required>
+                    </div>
+                    <button type="submit" class="calculate-btn">
+                        <i class="fas fa-calculator"></i> Calculate
+                    </button>
+                </form>
+                
+                <!-- Results Display -->
+                <div id="results-section" class="results-section hidden">
+                    <div class="results-card">
+                        <h3><i class="fas fa-chart-line"></i> Your Attendance Status</h3>
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <div class="stat-value" id="current-percentage">0%</div>
+                                <div class="stat-label">Current Attendance</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value" id="days-needed">0</div>
+                                <div class="stat-label">Days Needed</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value" id="days-remaining">0</div>
+                                <div class="stat-label">Days Remaining</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Progress Circle -->
+                        <div class="progress-circle-container">
+                            <div class="progress-circle">
+                                <svg class="progress-ring" width="200" height="200">
+                                    <circle class="progress-ring-circle" cx="100" cy="100" r="90"></circle>
+                                    <circle class="progress-ring-fill" cx="100" cy="100" r="90"></circle>
+                                </svg>
+                                <div class="progress-text">
+                                    <span id="progress-percentage">0%</span>
+                                    <span class="progress-label">Complete</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Status Message -->
+                        <div id="status-message" class="status-message"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Quick Calculator -->
+    <div id="quick-calculator-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn" id="close-quick-calculator">&times;</span>
+            <h2><i class="fas fa-bolt"></i> Quick Attendance Calculator</h2>
+            <form id="quick-calculator-form">
+                <div class="form-group">
+                    <label for="qc-total-days">Total Days</label>
+                    <input type="number" id="qc-total-days" min="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="qc-attended-days">Attended Days</label>
+                    <input type="number" id="qc-attended-days" min="0" required>
+                </div>
+                <button type="submit" class="btn-primary">Calculate</button>
+            </form>
+            <div id="qc-result" class="qc-result"></div>
+        </div>
+    </div>
+
+    <!-- Modal for Today's Schedule -->
+    <div id="today-schedule-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn" id="close-today-schedule">&times;</span>
+            <h2><i class="fas fa-calendar"></i> Today's Schedule</h2>
+            <ul id="schedule-list" class="schedule-list">
+                <li>8:00 AM - Mathematics</li>
+                <li>10:00 AM - Physics</li>
+                <li>12:00 PM - Chemistry</li>
+                <li>2:00 PM - Computer Science</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Modal for Subject Overview -->
+    <div id="subject-overview-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn" id="close-subject-overview">&times;</span>
+            <h2><i class="fas fa-file-alt"></i> Subject Overview</h2>
+            <ul id="subject-list" class="subject-list">
+                <li>Mathematics - 85% attendance</li>
+                <li>Physics - 78% attendance</li>
+                <li>Chemistry - 92% attendance</li>
+                <li>Computer Science - 88% attendance</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Modal for Quick Access -->
+    <div id="quick-access-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn" id="close-quick-access">&times;</span>
+            <h2><i class="fas fa-lock"></i> Quick Access</h2>
+            <ul class="quick-access-list">
+                <li><a href="https://erp.adityauniversity.in/studentCoursesFiles.htm" target="_blank"><i class="fas fa-university"></i> Aditya ERP</a></li>
+                <li><a href="https://www.khanacademy.org/" target="_blank"><i class="fas fa-book"></i> Khan Academy</a></li>
+                <li><a href="https://www.coursera.org/" target="_blank"><i class="fas fa-graduation-cap"></i> Coursera</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Modal for Settings -->
+    <div id="settings-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn" id="close-settings">&times;</span>
+            <h2><i class="fas fa-cog"></i> Settings</h2>
+            <div class="settings-options">
+                <label>
+                    <input type="checkbox" id="dark-mode-toggle">
+                    Dark Mode
+                </label>
+                <label>
+                    <input type="checkbox" id="notifications-toggle">
+                    Enable Notifications
+                </label>
+            </div>
+        </div>
+    </div>
+    <!-- Quick Actions Bottom Navigation -->
+    <nav class="quick-actions">
+        <div class="container">
+            <div class="quick-actions-content">
+                <button class="quick-action-btn" id="quick-calculator-btn">
+                    <i class="fas fa-bolt"></i>
+                    <span>Quick Calculator</span>
+                </button>
+                <button class="quick-action-btn" id="today-schedule-btn">
+                    <i class="fas fa-calendar"></i>
+                    <span>Today's Schedule</span>
+                </button>
+                <button class="quick-action-btn" id="subject-overview-btn">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Subject Overview</span>
+                </button>
+                <button class="quick-action-btn" id="quick-access-btn">
+                    <i class="fas fa-lock"></i>
+                    <span>Quick Access</span>
+                </button>
+                <button class="quick-action-btn" id="settings-btn">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-links">
+                <a href="https://www.linkedin.com/in/m-pavan-kumar-7a3228338?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" title="LinkedIn" class="footer-icon">
+                    <i class="fab fa-linkedin"></i> LinkedIn
+                </a>
+                <a href="https://pavanportfolio11.netlify.app/" target="_blank" title="Portfolio" class="footer-icon">
+                    <i class="fas fa-briefcase"></i> Portfolio
+                </a>
+                <a href="https://github.com/pavan1173" target="_blank" title="GitHub" class="footer-icon">
+                    <i class="fab fa-github"></i> GitHub
+                </a>
+            </div>
+            <p class="footer-line">Crafted by <strong>Pavan Kumar</strong> | "Keep learning, keep growing!"</p>
+            <p>&copy; 2025 Aditya Attendance Calculator. Made with ❤️ for Aditya University students.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
